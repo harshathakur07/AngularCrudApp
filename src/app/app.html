@@ -1,0 +1,121 @@
+<div class="row">
+<div class="col-8">
+  <div class="card">
+    <div class="class-header bg-success">
+      <h6> Product List</h6>
+    </div>
+    <div class="card-body">
+      <div class="row">
+      <div class="col-12">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Sr. No </th>
+              <th>Product Name</th>
+              <th>Product Category</th>
+              <th>Product Prize</th>
+              <th>Product Desctiption</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+              @for(item of productList; track $index){
+                <tr>
+                  <td>{{$index+1}}</td>
+                  <td>{{item.productName}}</td>
+                  <td>{{item.productCategory}}</td>
+                  <td>{{item.productPrice}}</td>
+                  <td>{{item.productDetails}}</td>
+                  <td class="text-center">
+                    <button type="button" class="btn btn-primary" (click)="onEdit(item)">
+                      <span><i class="fa fa-edit"></i></span>
+                    </button>
+                    <button type="button" class="btn btn-danger mx-2" (click)="onDelete(item.productId)">
+                      <span><i class="fa fa-trash"></i></span>  
+                    </button>
+                  </td>
+                </tr>
+
+              }
+           
+          </tbody>
+        </table>
+      </div>
+    </div>  
+    </div>
+  </div>
+</div>  
+<div class="col-4">
+  <div class="card">
+    <div class="card-header bg-success" >
+      <h6> New Product </h6>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="productForm">
+      <div class="row">
+        <div class="col-6">
+          <label for="Product Name"> Product Name</label>
+          <input type="text" formControlName="productName" class="form-control"/>   
+          <div class="text-danger">
+            @if(productForm.controls['productName'].touched){
+              @if(productForm.controls['productName'].errors?.['required']){
+                <span>Product Name is required</span>
+              }
+            }
+          </div>  
+        </div>
+        <div class="col-6">
+          <label for="Product Price"> Product Price</label>
+          <input type="text" formControlName="productPrice" class="form-control"/> 
+          <div class="text-danger">
+            @if(productForm.controls['productPrice'].touched){
+              @if(productForm.controls['productPrice'].errors?.['required']){
+                <span>Product Price is required</span>
+              }
+              @if(productForm.controls['productPrice'].value < 100){
+                <span>Kindly add the product having 100 or more than 100rs</span>
+              }
+            }
+          </div>     
+        </div>
+        <div class="col-6">
+          <label for="Product Category"> Product Category</label>
+          <input type="text" formControlName="productCategory" class="form-control"/>   
+          <div class="text-danger">
+            @if(productForm.controls['productCategory'].touched){
+              @if(productForm.controls['productCategory'].errors?.['required']){
+                <span>Product Category is required</span>
+              }
+            }
+          </div>   
+        </div>
+        <div class="col-12">
+          <label for="Product Description"> Product Description</label>
+          <textarea class="form-control" formControlName="productDetails"></textarea> 
+          <div class="text-danger">
+            @if(productForm.controls['productDetails'].touched){
+              @if(productForm.controls['productDetails'].errors?.['required']){
+                <span>Product Description is required</span>
+              }
+            }
+          </div>   
+        </div>
+        <div class="row pt-2">
+          <div class="col-6">
+           <button type="button" class="btn btn-secondary" (click)="onReset()"> Reset </button>  
+          </div>
+          <div class="col-6">
+            @if(productForm.controls['productId'].value == '1'){
+              <button type="button" class="btn btn-success" (click)="onSave()" [disabled]="productForm.invalid"> Add </button> 
+            }@else{
+               <button type="button" class="btn btn-warning" (click)="onUpdate()"> Update </button>  
+            }
+          </div>
+        </div>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+<router-outlet></router-outlet>
